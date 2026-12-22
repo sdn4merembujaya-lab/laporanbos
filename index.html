@@ -1314,7 +1314,7 @@ body.au #jalan{display:none}
  const tick=()=>{
   let n='';
   try{n=(ROLE==='b'&&SCN)||SH.v.sek||''}catch(e){}
-  const t='SELAMAT DATANG'+(n?' di '+n:'');
+  const t='SELAMAT DATANG'+(n?' DI '+n:'');
   if(tx.textContent!==t)tx.textContent=t;
   const d=new Date();
   jam.textContent=d.toLocaleTimeString('id-ID',{hour12:false}).replace(/\./g,':');
