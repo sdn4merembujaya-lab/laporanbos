@@ -7,7 +7,7 @@ stable
 security definer
 set search_path = public
 as $$
-  select coalesce(nullif(b.data #>> '{sh,v,logoL}', ''), nullif(b.data #>> '{sh,v,logoR}', ''))
+  select coalesce(nullif(b.data #>> '{sh,v,logoR}', ''), nullif(b.data #>> '{sh,v,logoL}', ''))
   from public.schools s
   join public.bos_data b on b.owner = s.user_id
   where lower(s.email) = lower(p_email)
