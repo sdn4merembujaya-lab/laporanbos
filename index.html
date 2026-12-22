@@ -242,7 +242,7 @@ main table:has(.ck) tr:hover td{background:#fde68a!important}
 .li{position:absolute!important;top:-70px;left:50%;transform:translateX(-50%);width:140px;height:140px;border-radius:50%;padding:0!important;margin:0;background:#3d8a79!important;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:2;overflow:hidden}
 .li svg,.li h2{display:none!important}
 .li::before{content:"";width:72px;height:72px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.2'%3E%3Ccircle cx='12' cy='8' r='4.2'/%3E%3Cpath d='M4 21c1-4.6 4-6.8 8-6.8s7 2.2 8 6.8'/%3E%3C/svg%3E") center/contain no-repeat}
-.li.has-logo{background-color:#fff!important;background-repeat:no-repeat!important;background-position:center!important;background-size:78%!important}
+.li.has-logo{background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;background-color:transparent!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
 .li.has-logo::before{display:none}
 .lr{background:none!important;padding:84px 22px 26px!important}
 .lf{background:transparent!important;box-shadow:none!important;padding:0!important;max-width:none!important;width:100%}
@@ -1186,13 +1186,13 @@ const MC=['#6b8cf0','#5b7483','#4a8a55','#2a0c2e','#8a3f9a','#a64b48','#a85a16',
 </script>
 <script>
 (()=>{
- const KEY='bos_logos';
+ const KEY='bos_logos_v2';
  const getMap=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
  const keyOf=n=>String(n||'').trim().toUpperCase();
  const cacheLogo=()=>{
   try{
    if(typeof ROLE==='undefined'||ROLE!=='b')return;
-   const logo=SH.v.logoL||SH.v.logoR,nama=SCN||SH.v.sek; if(!nama)return;
+   const logo=SH.v.logoR||SH.v.logoL,nama=SCN||SH.v.sek; if(!nama)return;
    const m=getMap(),k=keyOf(nama);
    localStorage.setItem('bos_last_sch',k);
    if((m[k]||'')!==(logo||'')){if(logo)m[k]=logo;else delete m[k];localStorage.setItem(KEY,JSON.stringify(m))}
