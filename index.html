@@ -1282,4 +1282,35 @@ const MC=['#6b8cf0','#5b7483','#4a8a55','#2a0c2e','#8a3f9a','#a64b48','#a85a16',
  scan();
 })();
 </script>
+<style>
+#jalan{order:-1;flex:1 1 280px;min-width:0;display:flex;align-items:center;gap:14px;color:#fff}
+#jalan .tr{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+#jalan .tx{display:inline-block;padding-left:100%;font-size:18px;font-weight:700;color:#ffe066;animation:jln 18s linear infinite}
+#jalan .tr:hover .tx{animation-play-state:paused}
+#jalan .jm{flex:none;text-align:right;font-variant-numeric:tabular-nums;line-height:1.3}
+#jalan .jm b{display:block;font-size:20px}
+#jalan .jm span{font-size:12px;opacity:.85}
+@keyframes jln{to{transform:translateX(-100%)}}
+body.au #jalan{display:none}
+@media print{#jalan{display:none!important}}
+</style>
+<script>
+(()=>{
+ const h=document.querySelector('header');if(!h)return;
+ const el=document.createElement('div');el.id='jalan';
+ el.innerHTML='<div class="tr"><span class="tx"></span></div><div class="jm"><b></b><span></span></div>';
+ h.prepend(el);
+ const tx=el.querySelector('.tx'),jam=el.querySelector('b'),tgl=el.querySelector('.jm span');
+ const tick=()=>{
+  let n='';
+  try{n=(ROLE==='b'&&SCN)||SH.v.sek||''}catch(e){}
+  const t='Selamat Datang'+(n?' di '+n:'');
+  if(tx.textContent!==t)tx.textContent=t;
+  const d=new Date();
+  jam.textContent=d.toLocaleTimeString('id-ID',{hour12:false}).replace(/\./g,':');
+  tgl.textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ };
+ tick();setInterval(tick,1000);
+})();
+</script>
 </body></html>
