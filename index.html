@@ -1141,7 +1141,8 @@ body{background:radial-gradient(1100px 520px at 0% -8%,rgba(15,118,110,.16),tran
  let S={t:'',h:'',m:'',l:''};
  try{S=Object.assign(S,JSON.parse(localStorage.getItem('bos_tm'))||{})}catch(e){}
  const HC=['#1d4ed8','#1f2937','#e11d2b','#15803d','#6d3fc0','#6b4f47','#d6154e','#ff9800'];
- const MC=['#6b8cf0','#5b7483','#4a8a55','#2a0c2e','#8a3f9a','#a64b48','#a85a16','#2b1555'];
+ const BCOL=['#14106b','#07062b','#1f2937','#0f3d3e','#3b0764','#4a1d1d','#1e3a5f'];
+const MC=['#6b8cf0','#5b7483','#4a8a55','#2a0c2e','#8a3f9a','#a64b48','#a85a16','#2b1555'];
  const save=()=>{try{localStorage.setItem('bos_tm',JSON.stringify(S))}catch(e){}};
  const apply=()=>{
   const r=document.documentElement;
@@ -1149,6 +1150,7 @@ body{background:radial-gradient(1100px 520px at 0% -8%,rgba(15,118,110,.16),tran
   let st=document.getElementById('tmx');if(!st){st=document.createElement('style');st.id='tmx';document.head.appendChild(st)}
   st.textContent=`@media screen{
    ${S.h?`header{background:${S.h}!important}`:''}
+   ${S.b?`body{background:${S.b}!important}`:''}
    ${S.m?`nav{background:${S.m}!important}nav button,nav select{color:#fff!important;background:transparent!important;border-color:transparent!important}nav button.on{background:rgba(255,255,255,.22)!important}`:''}
    ${S.l=='min'?`main{padding:6px!important}.card{padding:7px!important;margin-bottom:7px!important}body{font-size:13px!important}`:''}
   }`;
@@ -1161,7 +1163,8 @@ body{background:radial-gradient(1100px 520px at 0% -8%,rgba(15,118,110,.16),tran
   <h4>Gaya Tampilan</h4><div class="rw">${opt('t','light','Terang',S.t=='light')}${opt('t','dark','Gelap',S.t=='dark')}${opt('t','semi','Semi',S.t=='semi')}</div>
   <div class="rw">${opt('l','','Default',S.l!='min')}${opt('l','min','Minim',S.l=='min')}<label><input type="radio" name="tmx-l" data-act="reset">Reset</label></div>
   <h4>Warna Header</h4><div class="sw">${HC.map((c,i)=>sw('h',c,i)).join('')}</div>
-  <h4>Warna Menu</h4><div class="sw">${MC.map((c,i)=>sw('m',c,i)).join('')}</div>`;
+  <h4>Warna Menu</h4><div class="sw">${MC.map((c,i)=>sw('m',c,i)).join('')}</div>
+  <h4>Warna Latar</h4><div class="sw">${BCOL.map((c,i)=>sw('b',c,i)).join('')}</div>`;
  };
  const open=o=>{const p=document.getElementById('tmx-pnl');p.classList.toggle('open',o)};
  const mount=()=>{
